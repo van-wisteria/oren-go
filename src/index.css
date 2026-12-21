@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Lilita One", ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Nunito", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    touch-action: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+}
+
+/* ============================================================================
+   3D GLOSSY TOY / SUPERCELL-INSPIRED ARCADE UI SYSTEM
+   Zero backdrop-blur over WebGL; layered warm gradients, glossy top rim,
+   color-matched 3D bottom bevel (no flat harsh black-box shadows).
+   ============================================================================ */
+
+.toy-btn {
+  position: relative;
+  border-radius: 1.15rem;
+  border: 2.5px solid var(--btn-edge, #5c2e0e);
+  background: linear-gradient(180deg, var(--btn-top, #ffd059) 0%, var(--btn-bot, #f58a1f) 100%);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.14),
+    0 5px 0 var(--btn-bevel, #9a4408),
+    0 9px 16px rgba(43, 25, 14, 0.28);
+  transition:
+    transform 90ms cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    box-shadow 90ms cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    filter 120ms ease;
+}
+
+.toy-btn::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 10%;
+  right: 10%;
+  height: 26%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.toy-btn:hover:not(:disabled) {
+  transform: translateY(-1.5px) scale(1.015);
+  filter: brightness(1.04);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.14),
+    0 6.5px 0 var(--btn-bevel, #9a4408),
+    0 12px 20px rgba(43, 25, 14, 0.32);
+}
+
+.toy-btn:active:not(:disabled) {
+  transform: translateY(3.5px) scale(0.985);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.16),
+    0 1.5px 0 var(--btn-bevel, #9a4408),
+    0 3px 6px rgba(43, 25, 14, 0.22);
+}
+
+.toy-btn:disabled {
+  filter: saturate(0.25) brightness(0.92);
+  opacity: 0.72;
+}
+
+/* Color Variants */
+.toy-amber {
+  --btn-top: #ffd24d;
+  --btn-bot: #f57c14;
+  --btn-bevel: #a34305;
+  --btn-edge: #5c2706;
+}
+
+.toy-emerald {
+  --btn-top: #6ef291;
+  --btn-bot: #16b85a;
+  --btn-bevel: #0b7537;
+  --btn-edge: #0a4723;
+}
+
+.toy-sky {
+  --btn-top: #6bd7ff;
+  --btn-bot: #0c98eb;
+  --btn-bevel: #06619c;
+  --btn-edge: #083d63;
+}
+
+.toy-pink {
+  --btn-top: #ff8bc8;
+  --btn-bot: #e6398f;
+  --btn-bevel: #961658;
+  --btn-edge: #5c0c36;
+}
+
+.toy-cream {
+  --btn-top: #fffdf7;
+  --btn-bot: #f6e7cc;
+  --btn-bevel: #c4a478;
+  --btn-edge: #6b4e30;
+}
+
+.toy-rose {
+  --btn-top: #ff7e7e;
+  --btn-bot: #dc2626;
+  --btn-bevel: #8c1313;
+  --btn-edge: #570a0a;
+}
+
+.toy-violet {
+  --btn-top: #c084fc;
+  --btn-bot: #8b3dff;
+  --btn-bevel: #5519b5;
+  --btn-edge: #350d75;
+}
+
+/* Warm Glossy Game Panel */
+.toy-panel {
+  background: linear-gradient(180deg, #fffaf0 0%, #f9ecd7 100%);
+  border: 3px solid #6b492c;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.9),
+    0 8px 0 #8a603b,
+    0 18px 34px rgba(42, 23, 12, 0.36);
+}
+
+/* Compact HUD Pill (solid warm ceramic, no backdrop-blur) */
+.toy-chip {
+  background: linear-gradient(180deg, #fffdf8 0%, #f5e5cb 100%);
+  border: 2.5px solid #6b492c;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.9),
+    0 3.5px 0 #9c744c,
+    0 6px 12px rgba(42, 23, 12, 0.22);
+}
+
+/* Warm Chocolate Comic Outline (richer & warmer than pure black) */
+.text-game-title {
+  text-shadow:
+    -2.5px -2.5px 0 #4a220b,
+     2.5px -2.5px 0 #4a220b,
+    -2.5px  2.5px 0 #4a220b,
+     2.5px  2.5px 0 #4a220b,
+     0px    5px   0 #4a220b,
+     0px    8px  14px rgba(45, 18, 5, 0.35);
+}
+
+.text-game-sm {
+  text-shadow:
+    -1.5px -1.5px 0 #42200d,
+     1.5px -1.5px 0 #42200d,
+    -1.5px  1.5px 0 #42200d,
+     1.5px  1.5px 0 #42200d,
+     0px    2.5px 0 #42200d;
+}
+
+@keyframes pop-bounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.86) translateY(12px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.03) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.anim-pop-bounce {
+  animation: pop-bounce 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes float-up-fade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(0.75);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -14px) scale(1.18);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -44px) scale(0.92);
+  }
+}
+
+.anim-dmg-pop {
+  animation: float-up-fade 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heart-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -56px) scale(0.95);
+  }
+}
+
+.anim-heart-float {
+  animation: heart-float 950ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-pop-bounce,
+  .anim-dmg-pop,
+  .anim-heart-float {
+    animation: none !important;
+  }
+}

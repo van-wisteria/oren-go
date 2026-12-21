@@ -1,0 +1,6 @@
+{
+  "name": "OREN GO! — Meme Cat Roguelike",
+  "description": "A bilingual (Indonesian & English) hybrid-casual meme cat roguelike adventure with skill combos, auto-battles, gacha mystery boxes, and permanent upgrades.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
